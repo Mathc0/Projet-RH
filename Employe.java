@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Date;
 
 public class Employe {
@@ -5,12 +6,14 @@ public class Employe {
     private String nom;
     private Date date;
     private String poste;
+    private ArrayList<Integer> idCompetences; // ids des compétences de l'employé
 
 public Employe(int matricule, String nom, Date date, String poste) {
     this.matricule = matricule;
     this.nom = nom;
     this.date = date;
     this.poste = poste;
+    this.idCompetences = new ArrayList<>();
 }
 
 public void setMatricule(int matricule) {
@@ -44,5 +47,26 @@ public void setPoste(String poste) {
 public String getPoste() {
     return poste;
 }
+
+public void setIdCompetences(ArrayList<Integer> idCompetences) {
+    this.idCompetences = idCompetences;
 }
 
+public ArrayList<Integer> getIdCompetences() {
+    return idCompetences;
+}
+
+public void ajouterCompetence(int idCompetence) {
+    if (!idCompetences.contains(idCompetence)) {
+        idCompetences.add(idCompetence);
+    }
+}
+
+public void retirerCompetence(int idCompetence) {
+    idCompetences.remove(Integer.valueOf(idCompetence));
+}
+
+public boolean possedeCompetence(int idCompetence) {
+    return idCompetences.contains(idCompetence);
+}
+}
