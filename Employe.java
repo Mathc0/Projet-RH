@@ -16,6 +16,11 @@ public Employe(int matricule, String nom, Date date, String poste) {
     this.idCompetences = new ArrayList<>();
 }
 
+// Nouvel employé : pas encore de matricule, c'est MySQL qui le donnera (AUTO_INCREMENT)
+public Employe(String nom, Date date, String poste) {
+    this(0, nom, date, poste);
+}
+
 public void setMatricule(int matricule) {
     this.matricule = matricule;
 }
@@ -68,5 +73,10 @@ public void retirerCompetence(int idCompetence) {
 
 public boolean possedeCompetence(int idCompetence) {
     return idCompetences.contains(idCompetence);
+}
+
+@Override
+public String toString() {
+    return "[" + matricule + "] " + nom + " - " + poste + " (embauché le " + date + ")";
 }
 }
