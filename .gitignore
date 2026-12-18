@@ -2,3 +2,4 @@ out/
 lib/
 preparer_bd.sh
 *.pdf
+*.pptx
