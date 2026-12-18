@@ -14,6 +14,16 @@ public Competence(int idCompetence, String nomCompetence, int dureeValidite, Dat
     this.dateAcquisition = dateAcquisition;
 }
 
+// Compétence du catalogue : pas encore acquise par quelqu'un, donc pas de date
+public Competence(int idCompetence, String nomCompetence, int dureeValidite) {
+    this(idCompetence, nomCompetence, dureeValidite, null);
+}
+
+// Nouvelle compétence : pas encore d'id, c'est MySQL qui le donnera (AUTO_INCREMENT)
+public Competence(String nomCompetence, int dureeValidite) {
+    this(0, nomCompetence, dureeValidite, null);
+}
+
 public void setIdCompetence(int idCompetence) {
     this.idCompetence = idCompetence;
 }
@@ -51,5 +61,14 @@ public boolean estValide() {
     dateExpiration.setTime(dateAcquisition);
     dateExpiration.add(Calendar.MONTH, dureeValidite);
     return new Date().before(dateExpiration.getTime());
+}
+
+@Override
+public String toString() {
+    String texte = "[" + idCompetence + "] " + nomCompetence + " (validité " + dureeValidite + " mois)";
+    if (dateAcquisition != null) {
+        texte += " - acquise le " + dateAcquisition + (estValide() ? " - valide" : " - EXPIRÉE");
+    }
+    return texte;
 }
 }
